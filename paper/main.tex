@@ -1,0 +1,812 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=27mm,bottom=27mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{gray}{0.17}
+\definecolor{soft}{gray}{0.33}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={The limiting Ptolemaic gap for triangle decompositions},pdfauthor={Mack Grenfell}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-12pt plus -2pt minus -2pt}{6pt}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{soft}\itshape The limiting Ptolemaic gap for triangle decompositions}
+\fancyhead[R]{\small\color{soft}Mack Grenfell}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\kp}{\kappa_{\mathrm P}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\third}{\tfrac13}
+\newcommand{\qt}{\tfrac34}
+\newcommand{\twothirds}{\tfrac23}
+\newcommand{\preprint}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries The limiting Ptolemaic gap\\[2pt]for triangle decompositions\par}
+\vspace{9pt}
+{\large Mack Grenfell}\par
+\vspace{3pt}
+16 December 2026
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+\noindent
+Among graphs with an edge partition into $t$ triangles and no proper
+three-colouring, the least deficit in the normalized Ptolemaic edge
+sum is $3/4-1/t+o(1/t)$. If any triple of vertices has perimeter
+$9/4$, the deficit is at least $3/4$, sharply. For large $t$, a deficit close to $3/4$
+forces three-colourability after deleting a single edge. The proof
+uses at most four triangles to locate the obstruction. For line graphs of simple
+class-two cubic graphs we obtain a lower bound of $1-O(1/t)$.
+New certificates for Lepiarz's matching inequalities give
+$7/20$ for $t\ge7$ and $3/5$ for cubic line graphs of class two.
+\end{abstract}
+\section{The gap at fixed size}
+
+Let $G$ be a finite simple graph with an edge partition $\cT$ into $t$ triangles. Call a pseudometric $d$ on its vertices admissible if, for all vertices and all nonnegative real weights, respectively,
+\begin{align}
+ d_{ij}d_{k\ell}&\le d_{ik}d_{j\ell}+d_{i\ell}d_{jk},\label{ptol}\\
+ 4\sum_{i<j} w_iw_j d_{ij}&\le \Big(\sum_i w_i\Big)^2.\label{mass}
+\end{align}
+Repeated vertices are allowed, with their weights added in \eqref{mass}. Two or three unit weights give $d_{ij}\le1$ and $\delta_{ijk}=9/4-d_{ij}-d_{ik}-d_{jk}\ge0$. Write
+\[
+ B(d)=\sum_{T\in\cT}\delta_T,\qquad
+ \Delta(G)=\inf_d B(d)=\frac{9t}{4}-\underbrace{\sup_d\sum_{ij\in E(G)}d_{ij}}_{\kp(G)}.
+\]
+Both extrema range over admissible pseudometrics. For $t\ge4$ let $c_t$ be the infimum of $\Delta(G)$ over such graphs with $\chi(G)>3$ and exactly $t$ triangles in the partition.
+\begin{theorem}\label{main}
+For every $t\ge5$,
+\[
+ \frac34-\frac{121}{(t-4)(1-\sqrt{3/t})^2}
+ \ \le\ c_t\ \le\ \frac34-\frac{1}{t+1}.
+\]
+For every $t\ge4$, a connected example admits $d$ with $B(d)=3/4-1/(t+1)$. For any $t$, if $\chi(G)>3$ and an admissible $d$ has a triple of perimeter $9/4$, then $B(d)\ge3/4$. This last constant is sharp.
+\end{theorem}
+\noindent
+The upper bound is sharp to first order. By Theorem~\ref{leading},
+\[
+  \lim_{t\to\infty}t(3/4-c_t)=1.
+\]
+The infimum over all sizes is attained with at most $654$ triangles
+(Corollary~\ref{cutoff}). Section~\ref{finite} gives bounds for small $t$.
+
+\newpage
+\section{Coordinates from one triangle}\label{coordinates}
+We use the unit-weight Ptolemy--Zhou relaxation
+\cite[Section 2.3]{wang}, with the mass constraint of
+\cite[Lemma 5.1]{zhou}. Tomar \cite[Theorem 8.23 and
+Propositions 8.25, 8.27]{tomar} characterized equality, obtained a
+uniform gap of $10^{-6}$ and used one reference triangle to colour
+vertices of small-deficit triangles. We rescale its three distance
+coordinates and bound the loss at a repeated colour.
+Lepiarz \cite[Theorem 1]{uniform} proved a gap of $3/10$ and a sharp
+$11/20$ for graphs containing $K_4$, for $t\le6$, or for tables
+with at most six metric points. His two equilateral triples \cite[Section 6]{uniform}
+limit the gain possible by improving the matching estimate alone.
+
+The construction on page~\pageref{example} explains why the limiting and uniform questions differ. Appending triangles changes the optimal side lengths in Lepiarz's example. The loss tends to $3/4$, although at four triangles it is only $11/20$.
+
+We give each vertex one colour. If an edge is monochromatic, the other triangles at its endpoints will also enter our estimate.
+
+\begin{lemma}\label{scale}
+Let $R=(r_1,r_2,r_3)$ have deficit $s<1/4$. There exist a number $K$ and, for every vertex $v$, a vector $u(v)\in[0,1]^3$ with coordinate sum $2$ such that
+\begin{align}
+ \qt\le K&\le\qt+\frac{2\sqrt{s}}{1-2\sqrt{s}},\label{kbound}\\
+ d_{vw}/K&\le u_i(v)u_j(w)+u_j(v)u_i(w)\qquad(i\ne j).\label{coord}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $a,b,c$ for the sides opposite $r_1,r_2,r_3$ and $S=a+b+c=9/4-s>2$. All sides are positive. Choose $l_i>0$ with $d(r_i,r_j)=l_i l_j$ for $i\ne j$, so $l_1=\sqrt{bc/a}$ and cyclically. Set
+\[
+ A=\sum_i l_i^{-1}=\frac{S}{\sqrt{abc}},\qquad
+ x_i(v)=\frac{d(v,r_i)}{l_i},\qquad
+ L=\frac{A+\sqrt{A^2-12}}4.
+\]
+Apply \eqref{mass} with weights $1/l_i$ at $r_i$ and $z\ge0$ at $v$. This gives
+$12+4z\sum_i x_i(v)\le(A+z)^2$. At $z=0$ we see $A^2\ge12$. Minimizing the resulting upper bound for $\sum_i x_i(v)$ over $z>0$ gives $2L$, by a limit if $A^2=12$. By \eqref{ptol} on $v,r_1,r_2,r_3$, each $x_i$ is at most the sum of the other two, hence at most $L$. Increase coordinates of $x(v)/L$ within the unit cube until their sum is $2$. Ptolemy on $v,w,r_i,r_j$ now gives \eqref{coord} with $K=L^2\ge3/4$.
+
+It remains to bound $A$. We use the three-point mass formula
+\cite[equation (19)]{tomar}, derived here in side variables. With $p=ab+bc+ca$, the three weights $a(S-2a), b(S-2b), c(S-2c)$ are positive, since $S>2$ and the sides are at most $1$. They sum to $4p-S^2$. At every vertex the sum of the other two weights times their respective distances from it is $2abc$. Consequently \eqref{mass} gives
+\begin{equation}\label{det}
+ 4p-S^2\ge4abc.
+\end{equation}
+\newpage
+Minimize $abc$ subject to \eqref{det}, fixed $S$ and sides in $[0,1]$. This is a compact problem. No side vanishes, and if $a=1$, then $4p-S^2-4abc=-(b+c-1)^2<0$. At an interior minimum with \eqref{det} slack, the sides are equal. On the equality surface at least two sides coincide as well. Indeed, for three distinct sides the Jacobian of $(S,p,abc)$ is nonsingular by the Vandermonde formula, so one could decrease the product at fixed $S,p$.
+
+In the equal-sided case $A^2=27/S$, which is the minimum at fixed $S$ by AM--GM. For two equal sides $b=c$ on the boundary, \eqref{det} gives $a=4b(1-b)$. Writing $b=(1+v)/2$ gives $a=1-v^2$ and $v=1/2\pm\sqrt{s}$. Both triples are feasible for the product problem. Thus it suffices to compare the boundary values
+\[
+ A=\frac{2(2-v)}{\sqrt{1-v^2}},\qquad
+ K=\frac{(2-v+|1-2v|)^2}{4(1-v^2)}.
+\]
+The two values of $K-3/4$ are $2\sqrt{s}/(1-2\sqrt{s})$ and $2\sqrt{s}/(1-2\sqrt{s}/3)$. Since $K$ increases with $A$, this proves \eqref{kbound}.\end{proof}
+
+\smallskip
+For the isosceles family in the proof of Theorem~\ref{main}, this choice of $K$ gives $K-3/4$ of order $\sqrt{s}$. The rate $1/t$ will come from retaining the minimum deficit $s$ on all but a bounded number of triangles.
+\section{Two inequalities on the coordinate triangle}\label{local}
+For each vertex $x$ put $h_x=\min_i u_i(x)\in[0,2/3]$ and colour $x$ by an index attaining this minimum, fixing ties once for all. Write
+\[
+ D_{xyz}=3-\frac{d_{xy}+d_{xz}+d_{yz}}K,\qquad
+ g(a,b)=a(1-\qt b),\qquad f(a,b)=1-a-b+\tfrac32 ab.
+\]
+Thus $\delta_T=K D_T-3(K-3/4)$. Each distance divided by $K$ is at most one. Indeed the three
+bounds in \eqref{coord} for vectors $u,v$ sum to $4-u\cdot v\le3$,
+since $u\cdot v=1+(\mathbf 1-u)\cdot(\mathbf 1-v)$. Thus $D_T\ge0$.
+\begin{lemma}\label{locallem}
+For any ordered triple $x,y,z$,
+\begin{align}
+ D_{xyz}&\ge g(h_x,h_y),\label{g}\\
+ D_{xyz}&\ge f(h_x,h_y)\quad\text{if $x,y$ have the same colour}.\label{f}
+\end{align}
+In particular $D_{xyz}\ge h_x/2$, and a repeated colour costs at least $1/3$.
+\end{lemma}
+\begin{proof}
+Sort each vector in increasing order, putting its chosen colour first. Relabel indices together so the order at $x$ is $123$. For a fixed order the possible vectors form a triangle. Its corners, in sorted order, are
+\[
+ (0,1,1),\qquad (1/2,1/2,1),\qquad (2/3,2/3,2/3).
+\]
+Indeed the complementary vector $1-u$ is a decreasing probability vector in that order, hence a mixture of the uniform laws on the three initial segments.
+
+For each pair of vertices let $A,B,C$ denote the right side of \eqref{coord} for coordinate pairs $12,13,23$, respectively. Lower-case $\mathrm a,\mathrm b,\mathrm c$ denote the average of the other two bounds, so $\mathrm a=(B+C)/2$. The entry in Table~\ref{tab} chooses bounds in order for $xy,xz,yz$.
+\newpage
+\begin{table}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{9.2pt}
+\begin{tabular}{@{}cc*{6}{c}@{}}
+\toprule
+ & &\multicolumn{6}{c}{Coordinate order at $z$}\\
+\cmidrule(l){3-8}
+Bound & Order at $y$ &123&132&213&231&312&321\\
+\midrule
+$g$&123&\texttt{BAA}&\texttt{ABB}&\texttt{BAA}&\texttt{ACA}&\texttt{ACB}&\texttt{ACB}\\
+ &132&\texttt{BAB}&\texttt{BAB}&\texttt{BAA}&\texttt{cCc}&\texttt{ACB}&\texttt{ACB}\\
+ &213&\texttt{CAA}&\texttt{ABA}&\texttt{CAA}&\texttt{ACC}&\texttt{ABC}&\texttt{ACC}\\
+ &231&\texttt{CAA}&\texttt{bBb}&\texttt{CAC}&\texttt{CAC}&\texttt{ABC}&\texttt{ACC}\\
+ &312&\texttt{CAB}&\texttt{CAB}&\texttt{BAC}&\texttt{BAC}&\texttt{abB}&\texttt{aba}\\
+ &321&\texttt{CAB}&\texttt{CAB}&\texttt{CAC}&\texttt{CAC}&\texttt{Cca}&\texttt{CcC}\\
+\midrule
+$f$&123&\texttt{BAA}&\texttt{ABB}&\texttt{BAA}&\texttt{cbb}&\texttt{ABB}&\texttt{Aaa}\\
+ &132&\texttt{BAB}&\texttt{BAB}&\texttt{BAA}&\texttt{cba}&\texttt{ABB}&\texttt{cba}\\
+\bottomrule
+\end{tabular}
+\caption{Three upper bounds for the three sides, with the order at $x$ fixed to $123$. The two bottom rows use agreement at the first index.}\label{tab}
+\end{table}
+\noindent
+Subtract the selected sum and the desired right side from $3$. The result is affine in each vector separately, so only $27$ corners per entry matter. Here is a reproducible integer check of the table. Choose independently for each order the three sorted vectors $(0,6,6),(3,3,6),(4,4,4)$ and permute back. Write $h,k$ for the first two minima and $P$ for the selected sum evaluated on these integer vectors, doubling each letter value so an average is a sum. The minima of
+\[
+ 432-2P-\begin{cases}
+ 24h-3hk &\text{in the top six rows},\\
+ 144-24(h+k)+6hk &\text{in the bottom two rows}
+ \end{cases}
+\]
+are zero in both blocks. For example, at three copies of $(4,4,4)$ every doubled letter is $64$ and both subtractions give zero. This checks \eqref{g} and \eqref{f} after scaling by $144$. Finally $g(a,b)\ge a/2$ and $f(a,b)=1/3+(2/3)(1-3a/2)(1-3b/2)$.\end{proof}
+
+\section{Four triangles suffice}\label{four}
+\begin{proposition}\label{witness}
+Suppose $\chi(G)>3$. For any coordinates satisfying \eqref{coord} as in Lemma~\ref{scale}, there is a subfamily $\cS\subseteq\cT$ of size at most four with $\sum_{T\in\cS}D_T\ge1$.
+\end{proposition}
+\begin{proof}
+Use the reduction in \cite[Section 5]{uniform}. Choose a minimal
+non-three-colourable union of partition triangles and call a vertex
+shared if it occurs at least twice in this subfamily. A triangle
+with at most one shared vertex could be deleted and then coloured
+on reinsertion, contrary to minimality.
+The coordinate colours give some triangle $T$ with a repeated colour at two shared vertices $x,y$. Indeed, if the shared vertices in each triangle had distinct colours, one could fill the private positions independently.
+
+Choose other triangles $U$ through $x$ and $V$ through $y$. They are distinct by edge-disjointness. Write $a=h_x$, $b=h_y$ and suppose $a\ge b$. We have $D_T\ge f(a,b)$. It suffices to find a further contribution of $a+b-3ab/2$.
+\newpage
+\noindent
+The diagram shows the two possibilities. Nodes represent partition triangles. Labels on the links denote shared vertices.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, font=\small,
+ tri/.style={circle,draw=ink,inner sep=1pt,minimum size=6mm,fill=white,line width=.55pt},
+ lab/.style={fill=white,inner sep=1.5pt,font=\small}]
+ \node[tri] (u) at (0,0) {$U$};
+ \node[tri] (v) at (3.4,0) {$V$};
+ \node[tri] (t) at (1.7,.99) {$T$};
+ \draw[ink] (u)-- node[lab] {$x$} (t)-- node[lab] {$y$} (v);
+ \draw[ink] (u)-- node[lab] {$z$} (v);
+ \node[tri] (l) at (6.9,0) {$U$};
+ \node[tri] (r) at (10.3,0) {$V$};
+ \node[tri] (a) at (8.6,.99) {$T$};
+ \node[tri] (w) at (5.2,0) {$W$};
+ \draw[ink] (l)-- node[lab] {$x$} (a)-- node[lab] {$y$} (r);
+ \draw[ink] (w)-- node[lab] {$z$} (l);
+ \node[below=9pt,font=\footnotesize] at (1.7,0) {$U$ and $V$ meet};
+ \node[below=9pt,font=\footnotesize] at (7.8,0) {$U$ and $V$ disjoint, shown for $h_z\ge h_w$};
+\end{tikzpicture}
+\end{center}
+If $U,V$ meet at $z$, put $c=h_z$. By \eqref{g} their contribution is at least
+\[
+ g(a,c)+g(c,b)=a+c\big(1-\qt(a+b)\big)\quad(c\ge b).
+\]
+The slope is nonnegative since $a+b\le4/3$. For $c\le b$ use
+$g(a,c)+g(b,c)=(a+b)(1-\qt c)$, which is nonincreasing.
+Both bounds are therefore at least their common value at $c=b$,
+\[
+ a+b-\qt b(a+b)
+ =a+b-\tfrac32 ab+\qt b(a-b)\ge a+b-\tfrac32 ab.
+\]
+
+If $U,V$ are disjoint, take shared vertices $z\in U\setminus\{x\}$ and $w\in V\setminus\{y\}$. Let $m=\max(h_z,h_w)$. The vertex realizing $m$ lies in a fourth triangle $W$ distinct from $T,U,V$, since $T$ meets each of $U,V$ only once. Now
+\[
+ D_U+D_V+D_W\ \ge\ (a+b)(1-\qt m)+m/2\ \ge\ a+b-\tfrac32 ab.
+\]
+For the last step the difference is affine in each of $a,b,m$ separately. At $m=0$ it is $3ab/2$ and at $m=2/3$ it is $(1/3)-(a+b)/2+3ab/2$, nonnegative at the four corners of $[0,2/3]^2$. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If a triple has zero deficit, $K=3/4$ in Lemma~\ref{scale} and Proposition~\ref{witness} gives the claim immediately. In general take a partition triangle of minimum deficit $s=r^2$. We may assume $B<3/4$, whence $r\le\sqrt{3/(4t)}<1/2$. Writing $e=K-3/4$, the triangles in the proposition and the unused ones give
+\[
+ B\ \ge\ K-12e+(t-4)r^2
+ \ \ge\ \frac34+(t-4)r^2-\frac{22r}{1-\sqrt{3/t}}.
+\]
+Minimizing this quadratic proves the lower bound.
+
+For the converse\label{example} take Lepiarz's four triangles \cite[Section 4]{uniform}
+\[
+ 012,\qquad 034,\qquad 135,\qquad 236.
+\]
+Vertices $0,1,2,3$ induce a four-clique. Append $t-4$ triangles at vertex $0$ using two new vertices each time. Send $\{0,1,6\},\{3\},\{2,4,5\}$ to sites $A,B,C$, respectively, and complete each appended triangle on the three sites.
+The class map and the case $t=4$, $v=3/10$ below are due to
+Lepiarz \cite[Section 4]{uniform}. The crossing multiplicities are
+$t+1,t-1,t-1$. The optimized score is also
+$\omega(t+1,t-1,t-1)$ in \cite[Definition 8.1]{tomar}.
+Put
+\[
+ d_{AC}=1-v^2,\qquad d_{AB}=d_{BC}=(1+v)/2,\qquad 0\le v\le1.
+\]
+The triangle inequalities hold since $1-v^2\le1+v$, and repetitions give Ptolemy. On the sites, $(1-2d_{ij})=qq^\top+(1-v^2)pp^\top$ for $q=(-v,1,-v)^\top$ and $p=(1,0,-1)^\top$, giving \eqref{mass}.
+The partition triangle $012$ has perimeter $2(1-v^2)$.
+Each of the other $t-1$ partition triangles has perimeter $2+v-v^2$.
+The total deficit is
+\[
+ \frac34-\frac{1}{t+1}+(t+1)\left(v-\frac{t-1}{2(t+1)}\right)^2.
+\]
+Take $v=(t-1)/(2(t+1))$ for the upper bound or $v=1/2$ for equality with a perfect triple.
+\end{proof}
+
+\newpage
+\section{Cubic line graphs}\label{line}
+Let $X$ be a finite simple cubic graph on $t$ vertices without a proper three-edge-colouring. Its stars form an edge partition of the line graph $L(X)$ into $t$ triangles. The coordinate colours now colour the edges of $X$. Call a vertex bad if its star has a repeated colour, and good otherwise. Denote its normalized deficit by $D_v$, and the height of an edge $p$ by $h_p$.
+
+\begin{theorem}\label{cubictheorem}
+For coordinates as in Lemma~\ref{scale}, some set of at most six stars has combined normalized deficit at least $4/3$. In particular a perfect triple forces $B\ge1$, and for $t>6$,
+\[
+ \Delta(L(X))\ge 1-\frac{2500}{9(t-6)(1-2/\sqrt{t})^2}.
+\]
+\end{theorem}
+\begin{proof}
+We use the classical parity lemma \cite[Section 2]{parity}.
+See also \cite[p.~44]{tomar} for the bad-vertex count.
+There are at least two bad vertices. Indeed $t$ is even, and the total number of incidences of each colour is even. A unique bad vertex would have to see each colour an odd number of times, hence exactly once. Four bad vertices suffice by \eqref{f}. For a bad star with repeated edges of heights $a,b$ and deficit $D$, we will use
+\begin{equation}\label{fees}
+ D+(a+b)/3\ge2/3,\qquad D+b/2\ge1/2.
+\end{equation}
+For the first, take $a\ge b$. If $a\ge4/9$, use $(2f(a,b)+g(a,b))/3$ for $D$. Otherwise use $f$ and check the four corners of $[0,4/9]^2$. The second follows by averaging $f(a,b)$ and $g(a,b)$.
+
+\medskip\noindent\emph{Three bad vertices.}
+If one is isolated among them, its two repeated edges lead to distinct good vertices contributing at least $(a+b)/2$. Apply \eqref{fees} and add $1/3$ twice. A triangle of bad vertices is impossible. Erasing their incidences leaves each colour odd on the three incoming edges by parity, so the triangle can be coloured by the opposite colours, as in \cite[Section 2]{cubic}.
+
+The remaining case is a path on three vertices. At each end choose an exterior edge whose colour is repeated there. Write $b_1,b_2$ for their heights. Distinct far endpoints contribute at least $(b_1+b_2)/2$ together. If the endpoints coincide at $v$, take the third edge at $v$, of height $z$. Its other endpoint $w$ is good. Otherwise the four vertices form a $K_4$ minus an edge containing all bad vertices, which is impossible by the observation below. Then
+$D_v+D_w\ge g(\max(b_1,b_2),z)+z/2\ge\max(b_1,b_2)$.
+In both cases the second part of \eqref{fees} at each end and $D_{\rm middle}\ge1/3$ suffice.
+
+\smallskip\noindent\emph{The four-vertex observation.}
+If four vertices spanning a $K_4$ minus an edge contain every bad vertex, the two incoming edges have the same colour by parity on the exterior. Add the missing edge in that colour, use a three-edge-colouring of $K_4$ with that prescription and then restore the incoming edges. A whole $K_4$ component can likewise be coloured. Both alternatives contradict the hypothesis.
+\newpage
+\noindent\emph{Two bad vertices.}
+The sets of colours occurring an odd number of times at the two vertices coincide by parity. Each set consists of one colour. At each vertex we can select two edges of the same colour going to good neighbours. To see this when the bad vertices are adjacent, a monochromatic star always allows the two exterior edges. At a nonmonochromatic bad star the singleton colour is the odd one. If the common edge has a repeated colour distinct from the odd one, this holds at both stars and changing it to the missing colour repairs both, a contradiction.
+
+By \eqref{fees}, it suffices to obtain $a/3$ from good stars for each selected edge of height $a$. A good star incident to one selected edge can supply this from $D_v\ge a/2$. If two selected edges reach the same good vertex $v$, let $m$ be their larger height and $z$ the height of the third edge. We have
+\[
+ D_v+z/6\ \ge\ g(m,z)+z/6\ \ge\ 2m/3,
+\]
+by checking the corners of $[0,2/3]^2$. Obtain $z/6$ from the other endpoint of the third edge. That endpoint is good by simplicity, and cannot itself receive two selected edges by the four-vertex observation. If it receives one selected edge, at most one such request reaches it, since there are only four selections in total. Half the larger height covers a third of the selected height and a sixth of $z$. With no selected edge it can cover up to three such sixths. This pays all four contributions, using at most four good vertices since each double receipt adds at most one further vertex. This proves the six-star assertion.
+
+For $t>6$ and $B<1$ use $r=\sqrt{\min\delta_T}\le1/\sqrt t$ in Lemma~\ref{scale}. The six-star bound gives
+$B\ge 1+(t-6)r^2-(50/3)(K-3/4)$.
+Completing the square proves the result.
+\end{proof}
+
+\begin{corollary}\label{cutoff}
+The infimum of $\Delta(G)$ over non-three-colourable graphs with a triangle decomposition is attained with at most $654$ triangles.
+\end{corollary}
+\begin{proof}
+If $t\ge655$ and $B\le11/20$, then $r=\sqrt{\min\delta_T}<3/100$. Before bounding the denominator in the proof of Theorem~\ref{main}, we had $B\ge3/4+(t-4)r^2-22r/(1-2r)$. Hence
+\[
+ 0\ge F(r)=1-112r+3255r^2-6510r^3.
+\]
+But $F''>5000$ on this interval. At $r_0=1/55$ the value is $18/33275$ and the derivative is $-56/605$, so $F(r)\ge F(r_0)-F'(r_0)^2/10000>0$. The four-triangle example gives $11/20$.
+With at most three partition triangles there are at most three
+shared vertices, since each uses a distinct pair of triangles.
+Give these vertices distinct colours and complete the private slots.
+Removing isolated vertices preserves the optimum, since a table
+extends by duplicating a retained vertex. This leaves at most $3t$
+vertices, hence finitely many graphs at the remaining orders.
+The admissible tables form a nonempty closed subset of a finite
+unit cube, so the continuous objective attains its minimum.
+\end{proof}
+
+\newpage
+\section{Bounds at finite orders}\label{finite}
+The estimates in this section use integer certificates. They are independent of the coordinate argument and are not needed for the limit in Theorem~\ref{leading}.
+\begin{theorem}\label{small}
+If $\chi(G)>3$ and $t\ge7$, then $\Delta(G)>7/20$. For a simple cubic graph $X$ of class two on $t\ge10$ vertices,
+\[
+ \Delta(L(X))>\min\{(t+14)/40,\ 7/10\}.
+\]
+\end{theorem}
+\noindent
+By compactness the minima at each order are attained, as in
+Corollary~\ref{cutoff}. Combining this theorem with Lepiarz's bound
+for $t\le6$ \cite[Sections 4--5]{uniform} gives
+\[
+  7/20 < \min_{t\ge4} c_t \le 11/20.
+\]
+Every simple cubic graph of class two has at least ten vertices
+\cite[Section 4]{cubic}. Thus the second bound gives a uniform
+gap of $3/5$, and $\kp(L(P))<219/10$ for the Petersen graph $P$.
+Lepiarz obtained $3/10$ in general \cite{uniform} and
+$\min\{(t+34)/80,3/5\}$ in the cubic case, giving $439/20$
+for the Petersen upper endpoint \cite[Theorem 1]{cubic}.
+These statements concern the geometric optimization alone.
+
+\smallskip\noindent\emph{Bridges.}
+The bridge argument of \cite[Section 4]{cubic} gives more at orders
+ten and twelve. Each side of a bridge has odd order at least five
+by the degree sum and simplicity. Its star triangles alone have
+non-three-colourable union. Otherwise every colour would occur an
+odd number of times on the single boundary edge, by counting
+incidences. Thus for a $5+5$ split the two sides give at least
+$11/10$ together. For $5+7$ the total exceeds $11/20+7/20=9/10$,
+improving the previous $17/20$.
+
+\medskip\noindent\textit{Proof of Theorem~\ref{small}.}
+We retain Lepiarz's matching, skew correction, cancellation,
+parity repair and interpolation \cite[Section 2]{uniform},
+\cite[Sections 2--3]{cubic}. We also use his polynomial tests
+and adapt his branch comparisons \cite[Section 3]{uniform},
+\cite[Section 6]{cubic}. His rows $(a,b,q)$ were
+$(5/2,1/4,3/20)$ and $(3/2,21/100,11/80)$.
+We give new integer certificates for the following parameters.
+Take a minimum-deficit reference triangle $012$ with $s=\delta_{012}$. For each partition triangle choose an ordering $345$ minimizing $d_{03}+d_{14}+d_{25}$. For either row below the certificates give
+\begin{equation}\label{marg}
+ \delta_{345}+a s+b(d_{13}-d_{03})+(d_{02}-d_{12})/16>q.
+\end{equation}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Certificate & $a$ & $b$ & $q$ & Leaves\\
+\midrule
+\texttt{triangles.json.gz} & $5/2$&$1/4$&$7/40$&6\\
+\texttt{cubic.json.gz} & $3/2$&$23/100$&$3/20$&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For the two equilateral triples of \cite[Section 6]{uniform}
+one has $2\delta_{345}+5s=234/625$ and both corrections
+vanish. Thus with the other parameters fixed, the first row
+must have $2q<234/625$. The resulting obstruction applies to
+this matching estimate even for three-colourable graphs.
+
+\newpage
+\noindent\emph{Cancellation.}
+Fix the same minimizing matchings for both rows, breaking ties
+arbitrarily. Give each occurrence of a vertex its matched index.
+We may simultaneously permute the reference and matched slots,
+so \eqref{marg} holds for every ordered pair of disputed indices,
+even when the reference itself belongs to the pair of triangles.
+If a common vertex $v$ receives indices $i$ and $j$ with $i\ne j$,
+take the order $i,j,k$ on the reference triangle for the first
+application of \eqref{marg} and $j,i,k$ for the second. The two
+terms in $b$ cancel, as do the terms with denominator $16$.
+Each of the remaining triangles has deficit at least $s$.
+For $m\ge1$ disagreements on disjoint pairs of triangles this gives
+\[
+ B>2mq+[t-2m(1+a)]s.
+\]
+Non-three-colourability supplies at least one disagreement.
+With $m=1$ the first row gives $B>7/20+(t-7)s$.
+
+In the cubic case, each star of $X$ has all three local colours.
+Mark an edge if the two stars at its ends give it different colours.
+There must be two disjoint marked edges. Otherwise all marked edges
+meet one vertex or form a triangle. Erase all assignments at that
+vertex or on that triangle. The remaining stars agree on common
+edges. Since the number of remaining stars is odd, each colour
+appears once on the three boundary edges by parity. In either
+case this extends to a proper three-edge-colouring, a contradiction.
+
+With $m=2$ the two rows give, respectively,
+\[
+ B>7/10+(t-14)s,\qquad B>3/5+(t-10)s.
+\]
+For $10\le t\le14$ give the first weight $(t-10)/4$ and the second
+the remaining weight. This cancels the coefficient of $s$ and
+gives $(t+14)/40$. For larger $t$ use the first alone. Apply these
+strict inequalities at a minimizing table, which exists by compactness.
+
+\smallskip\noindent\emph{Certificate for \eqref{marg}.}
+Suppose its left side is at most $q$. Branch on comparisons of $100d_{ij}$ with integers, including equality on both sides. Each leaf supplies a nonnegative combination $P$ of products of two nonnegative affine forms, Ptolemy slacks and the triple tests
+\[
+ 4z\delta_{ijk}-(x-y)^2,\qquad 1-z-(x+y-1)^2,
+ \quad (x,y,z)=(d_{ij},d_{ik},d_{jk}).
+\]
+For the first use weights $(1,1+u,1-u)$ at $u=(x-y)/(2z)$, valid by the triangle inequality, with $z=0$ immediate. For the second use $(2(x+y-1),1,1)$ if $x+y\ge1$, and $z\le x+y$ otherwise \cite[Section 3]{uniform}.
+
+For example, on the first branch of the general estimate compare $100d_{25}$ with $30$. The two subtrees use $30-100d_{25}$ and $100d_{25}-30$, respectively. In each subtree the next comparison is $100d_{14}$ with $30$.
+
+The affine forms are $1,d_{ij},1-d_{ij}$, triangle and mass slacks, deficits, $\delta_{345}-s$, the five matching slacks, branch slacks and $q$ minus the left side of \eqref{marg}, all up to positive factors. For $v=(1,d_{01},\ldots,d_{45})$ in lexicographic order the verifier constructs $M$ with $v^\top Mv=-2P$ and checks its sixteen leading principal minors are positive. This contradicts $P\ge0$, even after identifying slots. File conventions and the short verification procedure are in the supplement.\hfill$\square$
+
+\newpage
+\section{Rigidity of the four-triangle bound}\label{rigidsection}
+For coordinates as in Lemma~\ref{scale} write
+\[
+ \mathcal D_4=\max_{\substack{\cS\subseteq\cT\\|\cS|\le4}}
+                   \sum_{T\in\cS}D_T.
+\]
+Call a triangle rainbow if its three coordinate colours are distinct.
+
+\begin{proposition}\label{rigid}
+There exists an absolute $\eta>0$ such that, if $\chi(G)>3$ and
+$\mathcal D_4<1+\eta$, the coordinate colouring has exactly one
+monochromatic edge. Consequently, for some $\epsilon>0$ and all
+sufficiently large $t$, if $\chi(G-e)>3$ for every edge $e$, then
+$\Delta(G)\ge 3/4+\epsilon$.
+\end{proposition}
+\begin{proof}
+Suppose $\chi(G)>3$ along a sequence with $\mathcal D_4\to1$.
+We describe the possible limiting configurations for use in
+Theorem~\ref{leading}. Choose the triangles $T,U,V$ and, if needed,
+$W$ in the proof of Proposition~\ref{witness}. Pass to a subsequence
+with fixed incidences, shared positions and colours on these
+finitely many slots and with converging coordinates and distances
+divided by $K$. Shared positions refer to the chosen minimal
+subfamily. No bound on its size is assumed.
+
+By Lemma~\ref{locallem}, a collection of triangles with normalized
+deficits tending uniformly to zero is eventually rainbow and
+all its heights tend uniformly to zero. A vector of limiting
+height zero tends to zero at its colour and to one elsewhere.
+In this case \eqref{coord} with one index at that colour $i$
+bounds each incident distance divided by $K$ by the $i$th coordinate
+of the opposite vertex plus $o(1)$.
+
+\smallskip\noindent\emph{Equality in the local estimates.}
+Write $a=h_x\ge b=h_y$ as before.
+In the calculations that follow the variables denote limiting
+heights and normalized deficits.
+In the disjoint case the surplus in Proposition~\ref{witness}
+is affine in $m$ with endpoint values
+\[
+ 3ab/2,\qquad
+ \big((1-3a/2)(1-3b/2)+(3a/2)(3b/2)\big)/3 .
+\]
+The latter can vanish only at $(a,b)=(2/3,0)$ under our ordering,
+where $D_T\ge g(a,b)>f(a,b)$. Thus $m=0$ and $b=0$.
+
+In the meeting case $T,U,V$ have sum tending to one. Every
+triangle outside them therefore has normalized deficit tending
+uniformly to zero, since a fourth triangle can be added.
+The surplus at $h_z=b$ is $3b(a-b)/4$.
+If $b>0$, equality forces $a=b=h_z>0$ by the two slopes
+(the zero upper slope requires $a=b=2/3$).
+This is impossible, as we now verify.
+
+Under this assumption the vertices $x,y,z$ cannot occur outside $T,U,V$, since every
+triangle through them has positive limiting deficit by \eqref{g}.
+Some third vertex of these
+triangles must be shared with the exterior. Otherwise these
+three triangles can be coloured independently, by giving
+$x,y,z$ distinct colours and filling the three remaining
+positions, contrary to minimality. That third vertex has height
+zero. If its colour is $k$, denote the other indices by $i,j$,
+and the complements of the first two vectors by $P,Q$.
+Using \eqref{coord} for $ij$ on their mutual edge and the
+index $k$ on the other two gives
+\[
+ D\ge1-P_iQ_j-P_jQ_i.
+\]
+Indeed the two edges to the third vertex contribute at most
+$1-P_k$ and $1-Q_k$ in units of $K$, and the bound on the
+mutual edge is $P_k+Q_k+P_iQ_j+P_jQ_i$.
+The subtracted sum is at most $1-a$, since $P_i,P_j\le1-a$
+and $Q_i+Q_j\le1$. This gives $D\ge a>g(a,a)$ on $U$ or $V$.
+On $T$ the two vectors have the same colour. Each product
+is then at most $a(1-a)$, since one factor is off that colour
+and each is at most $1-a$. Hence $D\ge1-2a+2a^2>f(a,a)$.
+Either strict inequality contradicts equality in the witness.
+
+\newpage
+\noindent
+Consequently $b=0$ in both cases. If the triangles meet,
+the positive upper slope at $b=0$ also forces $h_z=0$.
+Thus $D_T\ge f(a,0)=1-a$ and $D_U\ge g(a,0)=a$ in the limit.
+Since $\mathcal D_4\to1$ we have
+\begin{equation}\label{limits}
+ D_T\to1-a,\qquad D_U\to a,\qquad
+ \max_{T'\notin\{T,U\}}D_{T'}\to0 .
+\end{equation}
+
+\smallskip\noindent\emph{The repeated colour.}
+Write $T=(x,y,p)$ and call the common colour of $x,y$ index $I$.
+In this paragraph distances are limiting values after division
+by $K$. Since the limiting vector of $y$ vanishes at $I$,
+\eqref{coord} gives $d_{xy}\le a$. By \eqref{limits} the perimeter
+is $2+a$, so
+\[
+ d_{xy}=a,\qquad d_{xp}=d_{yp}=1.
+\]
+In particular the limiting vector at $p$ has entry one at $I$.
+If $a=0$, the triangle $U$ is eventually rainbow by \eqref{limits}
+and $xy$ is the only monochromatic edge.
+
+Suppose $a>0$. We have $a\le1/2$ by $D_T\ge g(a,0)$ in the limit.
+The other two entries of the vector at $p$ sum to one. The bound
+in \eqref{coord} on $xp$ for this index pair is a convex combination
+of the corresponding entries at $x$. It must be at least one.
+Since $a>0$, at most one of those entries at $x$ equals one.
+Naming its index $H$, the limiting vectors in order $I,J,H$ are
+\[
+ u(x)\to(a,1-a,1),\qquad u(y)\to(0,1,1),\qquad u(p)\to(1,1,0).
+\]
+Only $T,U$ can contain $x$ eventually by \eqref{limits} and
+\eqref{g}. Every other shared vertex of $U$ has limiting height
+zero, since its other triangle is outside $T,U$. Two such
+vertices cannot agree in colour by \eqref{f}, as this would
+force limiting $D_U\ge1$.
+
+There must be a shared vertex $z'$ of colour $J$ in
+$U\setminus\{x\}$. Otherwise assigning $J$ to $x$ would give
+distinct colours to the shared positions of both $T$ and $U$.
+All other triangles are already rainbow, and the private
+positions could be filled independently. This contradicts the
+choice of the subfamily.
+
+Write $U=(x,z',q)$. Since $u(z')\to(1,0,1)$, the pair $J,I$
+in \eqref{coord} gives $d_{xz'}\le1-a$. The limiting perimeter
+$3-a$ forces equality and $d_{xq}=d_{z'q}=1$. Repeating the
+convex combination argument with index $J$ in place of $I$ gives
+$u(q)\to(1,1,0)$. Thus $U$ is eventually rainbow and again only
+$xy$ is monochromatic. This also covers $a=1/2$ with a tie at $x$.
+
+\smallskip\noindent\emph{Uniformity.}
+Failure of the first assertion would, by Proposition~\ref{witness},
+give a sequence as above with at least two monochromatic edges
+in each chosen colouring. This contradicts the subsequence conclusion.
+
+For the second assertion, suppose there were a sequence with
+$t\to\infty$, no single-edge deletion allowing three colours
+and $B\le3/4+o(1)$. Choose the reference at a partition triangle
+of least deficit $s\le B/t$. By \eqref{kbound}, $K\to3/4$. Since
+all original deficits are nonnegative,
+\[
+ 1\le \mathcal D_4\le \frac{B+12(K-3/4)}K\to1.
+\]
+Deleting the unique monochromatic edge therefore gives the
+forbidden colouring for all sufficiently large terms.
+\end{proof}
+
+\newpage
+\section{The leading coefficient}
+\begin{theorem}\label{leading}
+As $t\to\infty$, $\displaystyle c_t=\frac34-\frac1t+o(1/t)$.
+For every sequence with $\chi(G)>3$ and
+$B=3/4-1/t+o(1/t)$, the least partition deficit satisfies
+$\min_{T\in\cT}\delta_T\sim t^{-2}$.
+\end{theorem}
+
+\begin{proof}
+Consider any sequence with $\chi(G)>3$, $t\to\infty$ and
+$B<3/4$. Write $r^2$ for the least partition deficit. By
+Theorem~\ref{main}, $r>0$. Since $r^2\le B/t$, the estimate
+\[
+  B\ge 3/4+(t-4)r^2-22r/(1-2r)
+\]
+gives $r=O(1/t)$. We shall prove on a further subsequence of
+every subsequence that
+\begin{equation}\label{goalfirst}
+ B\ge 3/4-2r+(t-4)r^2-o(r).
+\end{equation}
+
+\smallskip\noindent\emph{Estimates at the reference.}
+Use the construction in Lemma~\ref{scale} at a minimizing
+partition triangle with sites $I,J,H$, in any order. We
+write $uv=d(u,v)$ for distances between named points.
+The three reference sides are $3/4+O(r)$. Indeed for any sides
+$x,y,z$ the mass test $(1,1+u,1-u)$ with
+$u=(x-y)/(2z)$ gives $(x-y)^2\le4zr^2$ on this triangle,
+where $x,y$ meet at the first vertex. Here $|u|\le1/2$.
+See also \cite[Section 3]{uniform}. The estimate below keeps
+both a reference perimeter and a distance to a fourth point,
+as in the three-cycle case of \cite[Theorem 13]{wang}.
+For any point $p$ put $c=pH$, $X=pI+pJ$ and $Y=IH+JH$.
+Unit masses at the sites and a variable mass at $p$ give
+$X+c\le3/2+r$. Masses $(1,1,1+u,u)$ at $(I,J,H,p)$ give
+\[
+ u(X+Y+c-3)\le r^2+(1-c)u^2,\qquad
+ X+Y+c\le3+2r\sqrt{1-c}.
+\]
+The second inequality follows by minimization over $u>0$,
+including a limit for $c=1$. Since $X\ge IJ$,
+$X+Y\ge9/4-r^2$, so $(\sqrt{1-c}+r)^2\ge1/4$. In particular
+\begin{equation}\label{sitecap}
+ c\le M:=3/4+r-r^2.
+\end{equation}
+
+Suppose $v$ approaches site $I$, and put $l=vI=o(1)$,
+$\alpha_J=vJ-IJ$, $\alpha_H=vH-IH$. Splitting the unit mass
+at $I$ into $1-u$ there and $u$ at $v$ gives
+\[
+ \alpha_J+\alpha_H\le -l+ul+r^2/u=-l+o(r)
+\]
+where the last estimate uses $u=\min(1,r/\sqrt l)$ if $l>0$,
+and $u=1$ otherwise. In both cases $ul+r^2/u\le 2r(\sqrt l+r)$. Ptolemy gives
+$IH\,\alpha_J-IJ\,\alpha_H\le l\,JH$. Hence
+$(IH+IJ)\alpha_J\le l(JH-IJ)+o(r)$, and likewise for
+$\alpha_H$. The side estimates give
+\begin{equation}\label{offsite}
+ \alpha_J,\alpha_H\le O(rl)+o(r)=o(r).
+\end{equation}
+All upper errors denoted by $o(r)$ may be taken nonnegative.
+
+If $w$ approaches $J$ with $k=wJ$, Ptolemy gives
+$IJ\,vw\le vJ\,wI+lk$. The triangle inequality bounds each
+off-site change in absolute value by its displacement. Thus
+\[
+ vw\le IJ+(vJ-IJ)+(wI-IJ)+O(lk).
+\]
+For a triangle approaching three different sites, summing gives
+\begin{equation}\label{payfirst}
+ \delta\ge\sum_i l_i-O\Big(\sum_{i<j}l_i l_j\Big)-o(r).
+\end{equation}
+Here $l_i$ are its three displacements. In particular
+$\delta\ge l_1-o(r)$ since all products are $o(l_2+l_3)$.
+Also $\delta\ge(1-o(1))(l_1+l_2)-o(r)$.
+
+\newpage
+\noindent
+For $v$ approaching $H$ with $l=vH$, add the Ptolemy
+inequalities for $pv$ with site pairs $HI,HJ$. The split-mass
+estimate at $H$ yields
+\begin{equation}\label{movefirst}
+ Y(pv-c)\le lX+c(vI+vJ-Y)
+ \le l(3/2+r-2c)+o(r).
+\end{equation}
+In particular $pv\le M+o(r)$ for arbitrary $p$. The affine bound
+$c+(l/Y)(3/2+r-2c)$ is increasing in $c$ for large $t$, and
+$3/2+r-2M\le0$.
+
+\smallskip\noindent\emph{Applying rigidity.}
+As at the end of Proposition~\ref{rigid}, $\mathcal D_4\to1$.
+Pass to a subsequence with the limiting configuration of that
+proof. If a height tends to zero, the corresponding vertex
+approaches the reference site of its colour. Indeed
+$d(v,r_i)\le L l_i u_i(v)$ and $l_i/L\to1$ for all $i$ by the
+reference side estimates. This holds uniformly on the triangles
+outside $T,U$ by \eqref{limits}. Use $T=(x,y,p)$ as before.
+
+\smallskip\noindent\emph{Both endpoints approach $I$.}
+If $a=0$, then by \eqref{movefirst} with the sites permuted, $xp,yp\le M+o(r)$ and
+$xy\le xI+yI$. The distinct triangles $U,V$ each approach
+three different sites. By \eqref{payfirst} they account for
+$xI$ and $yI$ separately. Therefore
+\[
+ B\ge9/4-2M+(t-3)r^2-o(r).
+\]
+Substituting $M$ gives \eqref{goalfirst}.
+
+\smallskip\noindent\emph{One endpoint stays away.}
+Suppose $a>0$ with $U=(x,z',q)$ as in Proposition~\ref{rigid}.
+Then $y,z'$ approach $I,J$ respectively, and $p,q$ both
+approach $H$. Hence $xI/K\to a$ and $xJ/K\to1-a$
+by the limiting distances on $xy,xz'$.
+Put $l=yI$, $k=z'J$.
+By Ptolemy with $I,J$ and \eqref{offsite},
+\[
+ xy\le xI+(1-a+o(1))l+o(r),\qquad
+ xz'\le xJ+(a+o(1))k+o(r).
+\]
+For instance $IJ\,xy\le xI\,yJ+xJ\,l$.
+The distinct-site bound preceding \eqref{payfirst} gives
+$yp+z'q\le Y+o(1)(l+k)+o(r)$ with $Y=IH+JH$.
+Choose exterior triangles through $y,z'$. If they coincide,
+use the two-displacement version of \eqref{payfirst} once.
+Otherwise use the single-displacement bound twice.
+Since $0<a<1$, these contributions cover all the displayed
+multiples of $l,k$, up to $o(r)$.
+
+Finally set $c=xH$, $X=xI+xJ$ and $\lambda=(pH+qH)/Y=o(1)$.
+Let $E$ be the sum of the two perimeters of $T,U$ minus
+the deficits of the distinct exterior triangles just chosen.
+By \eqref{movefirst} applied twice,
+\begin{align*}
+ E&\le X+Y+2c+\lambda(3/2+r-2c)+o(r)\\
+ &\le 3+c+2r\sqrt{1-c}+\lambda(3/2+r-2c)+o(r)\\
+ &\le 15/4+2r-3r^2+o(r).
+\end{align*}
+Indeed the derivative of the last function of $c$ before the
+error term is $1-r/\sqrt{1-c}-2\lambda>0$ on $[0,M]$ for
+large $t$. Substitute $M$ and drop the nonpositive
+$\lambda$ term. Subtracting from $9/2$ and keeping $r^2$
+on at least $t-4$ remaining triangles proves \eqref{goalfirst}.
+
+\smallskip\noindent\emph{Taking the limit.}
+Completing the square gives, on this subsequence,
+\[
+ B\ge\frac34-\frac1{t-4}+(t-4)\left(r-\frac1{t-4}\right)^2-o(1/t).
+\]
+Apply this first to minimizing tables, which exist by the
+compactness argument of Corollary~\ref{cutoff}. The upper bound
+in Theorem~\ref{main} forces $t(3/4-c_t)\to1$. For any sequence
+with $B=3/4-1/t+o(1/t)$ the squared term is $o(1/t)$ after
+multiplication by $t-4$, so $tr\to1$. In each case the
+subsequence criterion yields the conclusion on the full sequence.
+\end{proof}
+
+\newpage
+\begin{corollary}\label{tail}
+In the second assertion of Theorem~\ref{leading}, order the partition
+deficits $\delta_{(1)}\ge\cdots\ge\delta_{(t)}=r^2$. Then
+\[
+ \sum_{i=5}^t\big|\delta_{(i)}-t^{-2}\big|=o(1/t).
+\]
+\end{corollary}
+\begin{proof}
+Only three or four triangles were used in deriving \eqref{goalfirst}
+before replacing all remaining deficits by $r^2$.
+Keeping the actual deficits adds at least
+$\sum_{i=5}^t(\delta_{(i)}-r^2)$ to the lower bound, since the
+four largest were omitted from this sum. After completing the
+square this nonnegative sum must be $o(1/t)$ on every extracted
+subsequence. The claim follows since $t|r^2-t^{-2}|=o(1/t)$.
+\end{proof}
+
+\section*{Verification notes}
+\small
+The proof of Lemma~\ref{locallem} uses the $48$ words in Table~\ref{tab}. The script \texttt{rounding.py} checks $972$ instances of \eqref{g} and $324$ of \eqref{f}. For the separate proof of Theorem~\ref{small}, \texttt{margins.py} reads the two compressed integer files in Section~\ref{finite}. Both scripts use only the Python standard library.
+
+Each binary path stores its comparisons together with a list of extra mass vectors, the coefficients of the quadratic tests and a list of triples $(i,j,c)$ specifying terms $c L_iL_j$. At a split the checker requires two children with the same pair and threshold and opposite signs. On a leaf it constructs the affine list $L$ and the quadratic tests directly from their definitions. Explicitly, with $e_0,\ldots,e_{15}$ denoting the coordinates of $v$, the list starts with $4e_i$ for $0\le i\le15$, then $4(1-e_i)$ for $1\le i\le15$, then $4(\delta_{345}-s)$. The subsequent entries, in order, are
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item $4\delta_{ijk}$ followed by the three triangle slacks $4(x+y-z)$ for the cyclic rotations of each increasing triple,
+\item four times the alternative matching costs minus four times the chosen cost, in lexicographic order of the alternatives,
+\item the slacks in \eqref{mass} for binary weight vectors of weight at least four in lexicographic order,
+\item $400$ times the reverse slack in \eqref{marg}, then the signed branch slacks $\pm(100d_{ij}-h)$ in path order and the extra mass slacks.
+\end{enumerate}
+The two quadratic triple tests follow the same rotation order. The three Ptolemy slacks per increasing quadruple follow, taking each opposite product on the left in order of the partner of the first index. All subsets of a fixed size are taken lexicographically. A product $(a^\top v)(b^\top v)$ with coefficient $c$ contributes $-c(ab^\top+ba^\top)$ to $M$. Fraction-free elimination checks the minors, with no supplied matrix or numerical tolerance.
+
+\begin{thebibliography}{6}
+\small\raggedright
+\bibitem{uniform} P. Lepiarz. \emph{A uniform Ptolemaic gap of $3/10$ for graphs with a triangle decomposition}. \preprint{2612.01641v2}, 2026.
+\bibitem{cubic} P. Lepiarz. \emph{Ptolemaic gaps for line graphs of class-two cubic graphs}. \preprint{2612.02049v1}, 2026.
+\bibitem{tomar} T. S. Tomar. \emph{Euclidean prices for tensors and graphs}. \preprint{2612.00226v5}, 2026.
+\bibitem{wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao.
+\emph{Three-Block Bounds for the Asymptotic Rank of Weighted Graph
+Tensors}. \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}, 2026.
+\bibitem{zhou} H. Zhou. \emph{Asymptotic Rank of Weighted Graph
+Tensors via Completely Positive Bounds}.
+\href{https://arxiv.org/abs/2610.34273v3}{arXiv:2610.34273v3}, 2026.
+\bibitem{parity} M. A. Fiol and J. Vilaltella.
+\emph{Some Results on the Structure of Multipoles in the Study of Snarks}.
+\href{https://arxiv.org/abs/1308.0480}{arXiv:1308.0480}, 2013.
+\end{thebibliography}
+\end{document}
