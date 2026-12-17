@@ -2,7 +2,7 @@
 
 Mack Grenfell · 16 December 2026
 
-[Read the 14-page preprint](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Read the 14-page preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Citation](#citation)
 
 **Primarily AI-generated and unrefereed.** OpenAI Codex developed the arguments, verification programs and manuscript. Separate AI sessions checked the proof and computations. The paper has not undergone external peer review. The tests below verify specific finite calculations. The proofs of rigidity and the limiting coefficient are written arguments without formal certification.
 
@@ -56,3 +56,15 @@ printf 'Rebuilt paper in %s/main.pdf\n' "$out"
 ```
 
 The source contains the diagram, the table and the references. Prior works are linked from the paper. The package includes no copies of those works.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *The limiting Ptolemaic gap for triangle decompositions*. Preprint, 2026. [hexagon:2612.03155v1](https://hexagonmath.org/2612.03155v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v1](https://github.com/macklpgr/ptolemy-gaps/releases/tag/v1) · [Source and checks at `51b657c80223`](https://github.com/macklpgr/ptolemy-gaps/tree/51b657c802232707082c945070ad0280d9cd360d) · [Original release PDF](https://github.com/macklpgr/ptolemy-gaps/releases/download/v1/ptolemy-gaps.pdf)
+
+SHA-256 of the release PDF
+
+`3b7a452159fb13c68d6061d80189caad1252aa1bfd33657db36320965bb63b23`
